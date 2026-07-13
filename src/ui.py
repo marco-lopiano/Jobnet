@@ -1,6 +1,7 @@
-from PyQt5 import QtGui
-from PyQt5.QtWidgets import *
-from PyQt5 import QtCore
+from PySide6 import QtGui
+from PySide6.QtWidgets import *
+from PySide6 import QtCore
+from PySide6.QtGui import QScreen
 import database
 from utils.checkableComboBox import HorizontalCheckable
 from utils.customMapView import CustomMapView
@@ -187,9 +188,9 @@ class JobScanner(QMainWindow):
             event.ignore()
 
     def center(self):
+        screen = QApplication.primaryScreen()
+        centerPoint = screen.availableGeometry().center()
         frameGm = self.frameGeometry()
-        screen = QApplication.desktop().screenNumber(QApplication.desktop().cursor().pos())
-        centerPoint = QApplication.desktop().screenGeometry(screen).center()
         frameGm.moveCenter(centerPoint)
         self.move(frameGm.topLeft())
 

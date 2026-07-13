@@ -2,7 +2,7 @@ import io
 import folium
 import os
 
-from PyQt5 import QtCore, QtGui, QtWidgets, QtWebEngineWidgets
+from PySide6 import QtCore, QtGui, QtWidgets, QtWebEngineWidgets
 import pandas as pd
 
 from folium.plugins import FastMarkerCluster

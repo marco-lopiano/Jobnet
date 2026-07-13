@@ -1,6 +1,6 @@
-from PyQt5.QtWidgets import *
-from PyQt5.QtCore import Qt, QEvent
-from PyQt5 import QtGui
+from PySide6.QtWidgets import *
+from PySide6.QtCore import Qt, QEvent
+from PySide6 import QtGui
 import pandas as pd
 
 '''

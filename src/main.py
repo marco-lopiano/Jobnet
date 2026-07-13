@@ -2,8 +2,8 @@ import sys
 from ui import JobScanner
 import os
 import argparse
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QApplication
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QApplication
 
 def _args():
     parser = argparse.ArgumentParser(

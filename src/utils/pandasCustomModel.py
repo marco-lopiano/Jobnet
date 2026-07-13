@@ -1,4 +1,4 @@
-from PyQt5 import QtCore
+from PySide6 import QtCore
 import pandas as pd
 '''
 https://stackoverflow.com/questions/44603119/how-to-display-a-pandas-data-frame-with-pyqt5-pyside2  <----- source
@@ -14,27 +14,27 @@ class PandasCustomModel(QtCore.QAbstractTableModel):
 
     def headerData(self, section, orientation, role=QtCore.Qt.DisplayRole):
         if role != QtCore.Qt.DisplayRole:
-            return QtCore.QVariant()
+            return None
 
         if orientation == QtCore.Qt.Horizontal:
             try:
                 return self._df.columns.tolist()[section]
             except (IndexError, ):
-                return QtCore.QVariant()
+                return None
         elif orientation == QtCore.Qt.Vertical:
             try:
                 return self._df.index.tolist()[section]
             except (IndexError, ):
-                return QtCore.QVariant()
+                return None
 
     def data(self, index, role=QtCore.Qt.DisplayRole):
         if role != QtCore.Qt.DisplayRole:
-            return QtCore.QVariant()
+            return None
 
         if not index.isValid():
-            return QtCore.QVariant()
+            return None
 
-        return QtCore.QVariant(str(self._df.iloc[index.row(), index.column()]))
+        return str(self._df.iloc[index.row(), index.column()])
 
     def setData(self, index, value, role):
         row = self._df.index[index.row()]
