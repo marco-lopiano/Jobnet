@@ -16,7 +16,7 @@ This tool relies heavily on the amazing work done by Chris Mayne on [**Animation
 1. Clone the repository:
 ```bash
 git clone https://github.com/marco-lopiano/Jobnet.git
-cd jobnet/code
+cd Jobnet
 ```
 
 2. Create a virtual environment (optional):
