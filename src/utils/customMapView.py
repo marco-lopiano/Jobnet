@@ -2,7 +2,7 @@ import io
 import folium
 import os
 
-from PyQt5 import QtCore, QtGui, QtWidgets, QtWebEngineWidgets
+from PySide6 import QtWebEngineWidgets
 import pandas as pd
 
 from folium.plugins import FastMarkerCluster
@@ -50,7 +50,7 @@ class CustomMapView(QtWebEngineWidgets.QWebEngineView):
     
     def fastMapBuilder(self):
         f = folium.Figure(width=1000, height=500)
-        map = folium.Map(location=[37, -102], tiles="Cartodb Positron", max_bounds=True,
+        map = folium.Map(location=[37, -102], tiles="Esri.WorldGrayCanvas", max_bounds=True,
         zoom_start=1.5, min_zoom=2).add_to(f)
 
         map.add_child(FastMarkerCluster(self.data[[ 'Latitude', 'Longitude', 'info', 'Source/Contact', 'Date']].values.tolist(), callback=CALLBACK))

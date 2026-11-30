@@ -101,7 +101,7 @@ When running in CLI mode:
 Jobnet/code/
 ├── src/
 │   ├── main.py                     # Entry point and argument parsing
-│   ├── ui.py                       # PyQt5 GUI implementation
+│   ├── ui.py                       # PySide6 GUI implementation
 │   ├── cli.py                      # Command-line interface
 │   ├── database.py                 # Google Sheets data fetching
 │   ├── filtering.py                # Filtering logic
@@ -118,7 +118,7 @@ Jobnet/code/
 ## Dependencies
 
 Key packages include:
-- **PyQt5** - GUI framework
+- **PySide6** - GUI framework (Qt 6)
 - **pandas** - Data manipulation
 - **pygsheets** - Google Sheets API client
 - **folium** - Map visualization
