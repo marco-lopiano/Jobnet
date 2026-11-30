@@ -31,8 +31,7 @@ def authenticate():
     clientKey = os.getenv('GOOGLECLIENTKEY')
 
     if clientKey is None:
-        print("Client Key environment variable not found")
-        return False
+        raise Error("Client Key environment variable not found")
     
     client = pygsheets.authorize(service_account_file=clientKey)
 
