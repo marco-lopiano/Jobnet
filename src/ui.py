@@ -1,6 +1,10 @@
-from PyQt5 import QtGui
-from PyQt5.QtWidgets import *
-from PyQt5 import QtCore
+from PySide6 import QtGui
+from PySide6.QtWidgets import (
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QHBoxLayout, QHeaderView,
+    QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox, QPushButton, QTableView,
+    QVBoxLayout, QWidget,
+)
+from PySide6 import QtCore
 import database
 from utils.checkableComboBox import HorizontalCheckable
 from utils.customMapView import CustomMapView
@@ -19,7 +23,7 @@ from filtering import advancedFilter
 
 class CustomFilterList(QListWidget):
     def keyPressEvent(self, event):
-        if event.key() == QtCore.Qt.Key_Delete:
+        if event.key() == QtCore.Qt.Key.Key_Delete:
             sel_items = self.selectedItems()
             if not sel_items: return
             for i in sel_items:
@@ -111,7 +115,7 @@ class JobScanner(QMainWindow):
         self.reset_btn.clicked.connect(self.reset)
 
         self.filter_list = CustomFilterList()
-        self.filter_list.setSelectionMode(QAbstractItemView.ExtendedSelection)
+        self.filter_list.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
 
         # adding buttons to layout
         buttons_filter_layout = QVBoxLayout()
@@ -153,7 +157,11 @@ class JobScanner(QMainWindow):
         else:
             self.database = df
         
+        # Detach and destroy the previous view; removeWidget alone leaves it
+        # parented to self.list, where it keeps painting behind the new one.
         self.list_layout.removeWidget(self.Result)
+        self.Result.setParent(None)
+        self.Result.deleteLater()
         if viewState == 'Map':
             self.Result = CustomMapView(data=self.database)
 
@@ -180,16 +188,16 @@ class JobScanner(QMainWindow):
         self.list.setLayout(self.list_layout)
 
     def closeEvent(self, event):
-        reply = QMessageBox.question(self, 'Window Close', 'Are you sure you want to close the window?', QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
-        if reply == QMessageBox.Yes:
+        reply = QMessageBox.question(self, 'Window Close', 'Are you sure you want to close the window?', QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
+        if reply == QMessageBox.StandardButton.Yes:
             event.accept()
         else:
             event.ignore()
 
     def center(self):
         frameGm = self.frameGeometry()
-        screen = QApplication.desktop().screenNumber(QApplication.desktop().cursor().pos())
-        centerPoint = QApplication.desktop().screenGeometry(screen).center()
+        screen = QtGui.QGuiApplication.screenAt(QtGui.QCursor.pos()) or QtGui.QGuiApplication.primaryScreen()
+        centerPoint = screen.availableGeometry().center()
         frameGm.moveCenter(centerPoint)
         self.move(frameGm.topLeft())
 
@@ -225,4 +233,4 @@ if __name__ == '__main__':
     app = QApplication(sys.argv)
     app.setWindowIcon(QtGui.QIcon(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'icon/icon.png')))
     window = JobScanner()
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

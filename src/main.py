@@ -2,8 +2,8 @@ import sys
 from ui import JobScanner
 import os
 import argparse
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QApplication
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QApplication
 
 def _args():
     parser = argparse.ArgumentParser(
@@ -25,7 +25,7 @@ if __name__ == '__main__':
         app = QApplication(sys.argv)
         app.setWindowIcon(QIcon(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'icon/icon.png')))
         window = JobScanner()
-        sys.exit(app.exec_())
+        sys.exit(app.exec())
 
     if len(args.columns) > 0 and len(args.filters) > 0:
         # is this a good idea?
